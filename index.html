@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Личное портфолио Коломысовой Марии Сергеевны">
+<title>Мария Коломысова — Vintage Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--ink:#eee5d7;--paper:#191817;--muted:#b0a394;--rust:#b87969;--olive:#a5a17e;--line:#51443d;--cream:#282321}
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,serif;background-image:radial-gradient(#d7c4a00c .8px,transparent .8px);background-size:5px 5px}
+a{color:inherit}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#191817ed;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font:500 13px 'DM Mono',monospace;letter-spacing:.13em;text-transform:uppercase}
+nav{display:flex;gap:25px;flex-wrap:wrap}nav a{text-decoration:none;font:12px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+nav a:hover{color:var(--rust)}
+.hero{padding:90px 0 75px;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.kicker,.eyebrow{font:12px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--rust)}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600}
+h1{font-size:clamp(48px,7vw,86px);line-height:.98;margin:18px 0 25px;letter-spacing:-.04em}
+h1 em{color:var(--rust);font-weight:500}
+.lead{font-size:19px;line-height:1.65;color:#c9bdad;max-width:580px}
+.stamp{display:inline-block;border:1px solid var(--rust);color:var(--rust);padding:9px 13px;transform:rotate(-3deg);font:11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin-top:22px}
+.hero-art{position:relative;min-height:430px;background:#b8a78a;border:10px solid var(--cream);outline:1px solid var(--line);box-shadow:12px 14px 0 #cbbda4;overflow:hidden}.portrait-frame img{display:block;width:100%;height:100%;min-height:430px;object-fit:cover;object-position:center 38%;filter:sepia(.12) saturate(.78) contrast(1.02)}
+.hero-art:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17131155,transparent 45%),repeating-linear-gradient(0deg,transparent 0 5px,#fff1 6px 7px);pointer-events:none}
+.hero-art:after{content:"M.S.K.  /  2026";position:absolute;bottom:18px;left:20px;color:#f2e7d2;font:11px 'DM Mono',monospace;letter-spacing:.18em}
+.sun{position:absolute;width:180px;height:180px;border-radius:50%;background:#d7b982;top:65px;right:55px;box-shadow:0 0 0 18px #d7b98222,0 0 0 38px #d7b98218}
+.arch{position:absolute;bottom:-5px;left:14%;width:68%;height:68%;border:2px solid #e8d9bd;border-bottom:0;border-radius:100px 100px 0 0;background:linear-gradient(90deg,#34382f,#79735b 48%,#393b32);box-shadow:inset 18px 0 #fff1,inset -18px 0 #0002}
+.arch:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #e8d9bd88}
+.arch:after{content:"";position:absolute;left:0;right:0;top:52%;border-top:1px solid #e8d9bd88}
+section{padding:78px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:32px}
+h2{font-size:clamp(34px,4vw,48px);margin:8px 0 0}
+.index{font:12px 'DM Mono',monospace;color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px}
+.about-grid p{font-size:18px;line-height:1.8;color:#d0c4b5;margin-top:0}
+.note{border-left:3px solid var(--rust);padding:8px 0 8px 20px;font-style:italic;color:#c8b9a7}
+.skills{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.skills span{border:1px solid var(--line);padding:9px 12px;font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+.journey{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:35px}.journey-card{padding:22px;border:1px solid var(--line);background:#211e1c}.journey-card h3{font-size:23px;margin:12px 0 8px}.journey-card p{color:#c5b8a8;line-height:1.65;font-size:15px;margin:0}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.work{background:var(--cream);padding:10px;border:1px solid var(--line);transition:transform .25s}
+.work:hover{transform:translateY(-5px) rotate(-.4deg)}
+.art{height:245px;position:relative;overflow:hidden;background:#74745e}.art img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82) contrast(1.02);transition:transform .35s}.work:hover .art img{transform:scale(1.04)}
+.art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#fff0 0 3px,#fff1 4px 5px);mix-blend-mode:screen}
+.art.one{background:radial-gradient(circle at 65% 30%,#d8bd8b 0 13%,transparent 14%),linear-gradient(135deg,#44483b,#a36c4b 55%,#d3b88a)}
+.art.one:before{content:"";position:absolute;width:48%;height:80%;bottom:-10%;left:25%;border:2px solid #e9d8b8;border-bottom:0;border-radius:100px 100px 0 0}
+.art.two{background:linear-gradient(150deg,#d2b88e 0 30%,#7c5845 31% 55%,#343a34 56%)}
+.art.two:before{content:"";position:absolute;left:15%;top:18%;width:70%;height:64%;border:2px solid #efe1c5;transform:rotate(-8deg);box-shadow:12px 12px 0 #262b2777}
+.art.three{background:radial-gradient(ellipse at 50% 50%,#b5a17a 0 15%,transparent 16%),linear-gradient(40deg,#3b4036,#9a5139)}
+.art.three:before{content:"";position:absolute;inset:18% 28%;border:2px solid #ead8b8;border-radius:50% 50% 4px 4px}
+.art.four{background:linear-gradient(25deg,#4a4b3b,#b98d62 50%,#d6c39d)}
+.art.four:before{content:"";position:absolute;left:18%;right:18%;bottom:15%;height:55%;border:2px solid #f0dfc0;border-radius:50% 50% 0 0}
+.art.five{background:linear-gradient(135deg,#343a32,#7f654e 55%,#c4a77b)}
+.art.five:before{content:"";position:absolute;width:130px;height:130px;border:2px solid #e8d8ba;border-radius:50%;left:calc(50% - 65px);top:calc(50% - 65px);box-shadow:0 0 0 15px #e8d8ba22,0 0 0 30px #e8d8ba18}
+.work h3{font-size:21px;margin:13px 4px 4px}.work p{font:11px 'DM Mono',monospace;color:var(--muted);margin:0 4px 8px;text-transform:uppercase;letter-spacing:.08em}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px}
+.contact-copy p{font-size:17px;line-height:1.7;color:#d0c4b5}
+.contact-link{display:block;margin:20px 0;font:14px 'DM Mono',monospace;color:var(--rust);word-break:break-word}
+form{display:grid;gap:15px}label{font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+input,textarea{width:100%;margin-top:7px;background:#292522;border:1px solid var(--line);padding:14px;font:15px Georgia,serif;color:var(--ink);border-radius:0}
+textarea{min-height:130px;resize:vertical}
+button{background:var(--rust);color:#fff3df;border:0;padding:15px 22px;font:11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;justify-self:start}
+button:hover{background:#713c2d}
+#formStatus{font:13px 'DM Mono',monospace;color:var(--olive);min-height:20px}
+footer{padding:28px 0 35px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.07em}
+.social{display:flex;gap:18px}.social a{text-decoration:none}
+@media(max-width:760px){.nav{padding:15px 0;align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr;padding:60px 0}.hero-art{min-height:330px}.about-grid,.contact-grid,.journey{grid-template-columns:1fr;gap:20px}.gallery{grid-template-columns:repeat(2,1fr)}nav{gap:14px}.art{height:190px}}
+@media(max-width:480px){.gallery{grid-template-columns:1fr}.work .art{height:240px}h1{font-size:52px}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#home" style="text-decoration:none">M.S.K. — Portfolio</a>
+<nav aria-label="Основная навигация"><a href="#home">Главная</a><a href="#about">Обо мне</a><a href="#portfolio">Портфолио</a><a href="#contacts">Контакты</a></nav></div></header>
+<main>
+<section class="hero wrap" id="home" style="border:0">
+<div><div class="kicker">Личное портфолио · 2026</div><h1>Мария<br><em>Коломысова</em></h1>
+<p class="lead">Модель, студентка ГУАП и творческий человек. Соединяю моду, музыку и визуальное искусство с интересом к технологиям и управлению проектами.</p>
+<a class="stamp" href="#portfolio" style="text-decoration:none">Смотреть работы ↘</a></div>
+<div class="hero-art portrait-frame"><img src="asia-model-awards.jpg" alt="Мария на красной дорожке Asia Model Awards 2024"></div>
+</section>
+<section id="about"><div class="wrap"><div class="section-head"><div><div class="eyebrow">01 / Знакомство</div><h2>Обо мне</h2></div><div class="index">8623к · GUAP</div></div>
+<div class="about-grid"><div><p>Я родом из Кызыла, а сейчас живу и учусь в Санкт-Петербурге. На первом курсе ГУАП осваиваю направление «Менеджмент: управление IT-проектами». Мне интересно узнавать новое, развивать навыки и находить точки соприкосновения между творчеством и технологиями.</p><p>В моей жизни важное место занимают мода, музыка, живопись и путешествия. Я занимаюсь модельной деятельностью, играю на гитаре, люблю фотографировать, рисовать и монтировать видео. Вдохновение нахожу в природе, музыке и близких людях.</p><p>Мне близки организация и работа с идеями: я умею планировать бюджет и маршруты, писать тексты, придумывать концепции и поддерживать людей. В будущем хочу стать IT-менеджером в крупной компании, продолжать карьеру в моделинге и развиваться в музыке.</p></div><div><p class="note">«Мне нравится не выбирать что-то одно, а соединять разные интересы и превращать их в собственный путь».</p><div class="skills"><span>Fashion & modelling</span><span>Управление проектами</span><span>Планирование</span><span>Фотография</span><span>Видеомонтаж</span><span>Живопись</span><span>Гитара</span><span>Коммуникация</span></div></div></div>
+<div class="journey"><div class="journey-card"><span class="eyebrow">01 / Fashion</span><h3>Модельная карьера</h3><p>Съёмки, показы и участие в Asia Model Awards 2024. Продолжаю открывать для себя мир fashion-индустрии.</p></div><div class="journey-card"><span class="eyebrow">02 / Education</span><h3>Образование</h3><p>ГУАП · Санкт-Петербург. Менеджмент и управление IT-проектами — мой путь к профессии на стыке технологий и людей.</p></div><div class="journey-card"><span class="eyebrow">03 / Creative life</span><h3>Творчество</h3><p>Музыка и гитара, живопись, фотография, монтаж видео и путешествия — источники вдохновения и новых идей.</p></div></div></div></section>
+<section id="portfolio"><div class="wrap"><div class="section-head"><div><div class="eyebrow">02 / Избранное</div><h2>Портфолио</h2></div><div class="index">Личные фотографии · Fashion · Moments</div></div>
+<div class="gallery">
+<article class="work"><div class="art"><img src="asia-model-awards.jpg" alt="Мария на Asia Model Awards 2024"></div><h3>Asia Model Awards</h3><p>Fashion · 2024</p></article>
+<article class="work"><div class="art"><img src="model-card.jpg" alt="Профессиональная модельная карточка Марии"></div><h3>Model card</h3><p>Portfolio · EDEGEY</p></article>
+<article class="work"><div class="art"><img src="travel-blossom.jpg" alt="Мария среди цветущих деревьев"></div><h3>Весенние заметки</h3><p>Travel & moments</p></article>
+<article class="work"><div class="art"><img src="everyday-vintage.jpg" alt="Повседневный портрет Марии в винтажной эстетике"></div><h3>Личный архив</h3><p>Everyday · Vintage mood</p></article>
+<article class="work"><div class="art"><img src="maria.jpg" alt="Студийный портрет Марии"></div><h3>Портрет</h3><p>Studio · Portrait</p></article>
+</div><p class="note" style="margin-top:25px">В галерее собраны личные фотографии и материалы модельного портфолио. Подписи обозначают направление и контекст снимков.</p></div></section>
+<section id="contacts"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / На связи</div><h2>Контакты</h2></div><div class="index">Буду рада знакомству</div></div>
+<div class="contact-grid"><div class="contact-copy"><p>Есть идея, вопрос или предложение о сотрудничестве? Напишите мне — буду рада обсудить детали.</p><a class="contact-link" href="mailto:mariiia.kolom26@gmail.com">mariiia.kolom26@gmail.com</a><a class="contact-link" href="mailto:mariiia.kolom26@gmail.com?subject=Привет%2C%20Мария">Написать письмо ↗</a></div>
+<form id="contactForm" novalidate><label>Ваше имя<input id="visitorName" name="name" required placeholder="Как к вам обращаться?"></label><label>Email<input id="visitorEmail" name="email" type="email" required placeholder="name@example.com"></label><label>Сообщение<textarea id="visitorMessage" name="message" required placeholder="Расскажите, что вы задумали..."></textarea></label><button type="submit">Подготовить письмо ↗</button><div id="formStatus" role="status" aria-live="polite"></div></form></div></div></section>
+</main>
+<footer class="wrap"><span>© 2026 Коломысова Мария Сергеевна</span><span>Создано с вниманием к деталям</span><div class="social"><a href="https://vk.ru/wedider" target="_blank" rel="noopener noreferrer">ВКонтакте ↗</a><a href="https://t.me/wediiidere" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="mailto:mariiia.kolom26@gmail.com">Email</a><a href="#home">Наверх ↑</a></div></footer>
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e){
+ e.preventDefault();
+ const name=document.getElementById('visitorName').value.trim();
+ const email=document.getElementById('visitorEmail').value.trim();
+ const message=document.getElementById('visitorMessage').value.trim();
+ const status=document.getElementById('formStatus');
+ if(!name||!email||!message){status.textContent='Пожалуйста, заполните все поля.';return;}
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){status.textContent='Проверьте email: адрес должен содержать @ и домен.';return;}
+ const subject=encodeURIComponent('Сообщение с портфолио от '+name);
+ const body=encodeURIComponent('Имя: '+name+'\\nEmail: '+email+'\\n\\n'+message);
+ status.textContent='Откроется почтовая программа для отправки сообщения.';
+ window.location.href='mailto:mariiia.kolom26@gmail.com?subject='+subject+'&body='+body;
+});
+document.querySelectorAll('nav a').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('nav a').forEach(a=>a.removeAttribute('aria-current'));link.setAttribute('aria-current','page');}));
+</script>
+</body></html>
